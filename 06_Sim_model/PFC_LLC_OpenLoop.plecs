@@ -6,9 +6,9 @@ Plecs {
   TimeSpan      "0.1"
   Timeout       ""
   Solver        "FixedStepDiscrete"
-  MaxStep       "1e-7"
+  MaxStep       "5e-8"
   InitStep      "-1"
-  FixedStep     "1e-7"
+  FixedStep     "5e-8"
   Refine        "1"
   ZCStepSize    "1e-9"
   RelTol        "1e-7"
@@ -48,13 +48,74 @@ Plecs {
   ScriptsDialogSplitterPos "0"
   Schematic {
     Location      [0, 23; 1707, 923]
-    ZoomFactor    1.49863
-    SliderPosition [0, 0]
+    ZoomFactor    1.30957
+    SliderPosition [0, 602]
     ShowBrowser   off
     BrowserWidth  100
     Component {
+      Type          ACVoltageSource
+      Name          "V_ac"
+      Show          on
+      Position      [135, 385]
+      Direction     down
+      Flipped       on
+      LabelPosition east
+      Parameter {
+        Variable      "V"
+        Value         "525*sqrt(2)"
+        Show          off
+      }
+      Parameter {
+        Variable      "w"
+        Value         "2*pi*50"
+        Show          off
+      }
+      Parameter {
+        Variable      "phi"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Voltmeter
+      Name          "Vm1"
+      Show          on
+      Position      [215, 385]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          Inductor
+      Name          "La1"
+      Show          on
+      Position      [320, 345]
+      Direction     left
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "L"
+        Value         "50e-6"
+        Show          off
+      }
+      Parameter {
+        Variable      "i_init"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Ammeter
+      Name          "ILa1"
+      Show          on
+      Position      [415, 345]
+      Direction     left
+      Flipped       off
+      LabelPosition south
+    }
+    Component {
       Type          MosfetWithDiode
-      Name          "FETD1"
+      Name          "FETD1_1"
       Show          on
       Position      [530, 310]
       Direction     up
@@ -88,7 +149,7 @@ Plecs {
     }
     Component {
       Type          MosfetWithDiode
-      Name          "FETD2"
+      Name          "FETD2_1"
       Show          on
       Position      [530, 380]
       Direction     up
@@ -121,34 +182,10 @@ Plecs {
       }
     }
     Component {
-      Type          ACVoltageSource
-      Name          "V_ac"
-      Show          on
-      Position      [170, 395]
-      Direction     down
-      Flipped       on
-      LabelPosition east
-      Parameter {
-        Variable      "V"
-        Value         "525*sqrt(2)"
-        Show          off
-      }
-      Parameter {
-        Variable      "w"
-        Value         "2*pi*50"
-        Show          off
-      }
-      Parameter {
-        Variable      "phi"
-        Value         "0"
-        Show          off
-      }
-    }
-    Component {
       Type          Inductor
-      Name          "La"
+      Name          "La2"
       Show          on
-      Position      [320, 345]
+      Position      [320, 530]
       Direction     left
       Flipped       off
       LabelPosition north
@@ -164,10 +201,279 @@ Plecs {
       }
     }
     Component {
+      Type          Ammeter
+      Name          "ILa2"
+      Show          on
+      Position      [390, 530]
+      Direction     left
+      Flipped       off
+      LabelPosition south
+    }
+    Component {
+      Type          MosfetWithDiode
+      Name          "FETD1_2"
+      Show          on
+      Position      [530, 495]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "Ron"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "s_init"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "thermal"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "Rth"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "T_init"
+        Value         ""
+        Show          off
+      }
+    }
+    Component {
+      Type          MosfetWithDiode
+      Name          "FETD2_2"
+      Show          on
+      Position      [530, 565]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "Ron"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "s_init"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "thermal"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "Rth"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "T_init"
+        Value         ""
+        Show          off
+      }
+    }
+    Component {
+      Type          Inductor
+      Name          "La3"
+      Show          on
+      Position      [320, 715]
+      Direction     left
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "L"
+        Value         "50e-6"
+        Show          off
+      }
+      Parameter {
+        Variable      "i_init"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Ammeter
+      Name          "ILa3"
+      Show          on
+      Position      [390, 715]
+      Direction     left
+      Flipped       off
+      LabelPosition south
+    }
+    Component {
+      Type          MosfetWithDiode
+      Name          "FETD1_3"
+      Show          on
+      Position      [530, 680]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "Ron"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "s_init"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "thermal"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "Rth"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "T_init"
+        Value         ""
+        Show          off
+      }
+    }
+    Component {
+      Type          MosfetWithDiode
+      Name          "FETD2_3"
+      Show          on
+      Position      [530, 750]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "Ron"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "s_init"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "thermal"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "Rth"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "T_init"
+        Value         ""
+        Show          off
+      }
+    }
+    Component {
+      Type          Inductor
+      Name          "La4"
+      Show          on
+      Position      [320, 900]
+      Direction     left
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "L"
+        Value         "50e-6"
+        Show          off
+      }
+      Parameter {
+        Variable      "i_init"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Ammeter
+      Name          "ILa4"
+      Show          on
+      Position      [390, 900]
+      Direction     left
+      Flipped       off
+      LabelPosition south
+    }
+    Component {
+      Type          MosfetWithDiode
+      Name          "FETD1_4"
+      Show          on
+      Position      [530, 865]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "Ron"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "s_init"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "thermal"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "Rth"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "T_init"
+        Value         ""
+        Show          off
+      }
+    }
+    Component {
+      Type          MosfetWithDiode
+      Name          "FETD2_4"
+      Show          on
+      Position      [530, 935]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "Ron"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "s_init"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "thermal"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "Rth"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "T_init"
+        Value         ""
+        Show          off
+      }
+    }
+    Component {
       Type          MosfetWithDiode
       Name          "FETD3"
       Show          on
-      Position      [770, 315]
+      Position      [855, 315]
       Direction     up
       Flipped       off
       LabelPosition east
@@ -201,7 +507,7 @@ Plecs {
       Type          MosfetWithDiode
       Name          "FETD4"
       Show          on
-      Position      [770, 380]
+      Position      [855, 380]
       Direction     up
       Flipped       off
       LabelPosition east
@@ -235,7 +541,7 @@ Plecs {
       Type          Capacitor
       Name          "C1"
       Show          on
-      Position      [880, 345]
+      Position      [965, 345]
       Direction     down
       Flipped       on
       LabelPosition west
@@ -254,36 +560,27 @@ Plecs {
       Type          Resistor
       Name          "R1"
       Show          on
-      Position      [945, 345]
+      Position      [1130, 345]
       Direction     up
       Flipped       off
       LabelPosition east
       Parameter {
         Variable      "R"
-        Value         "50"
+        Value         "40"
         Show          off
       }
     }
     Component {
-      Type          Ammeter
-      Name          "ILa"
-      Show          on
-      Position      [390, 345]
-      Direction     left
-      Flipped       off
-      LabelPosition south
-    }
-    Component {
       Type          From
-      Name          "From"
-      Show          off
+      Name          "From_FET_a1"
+      Show          on
       Position      [485, 310]
       Direction     right
       Flipped       off
       LabelPosition south
       Parameter {
         Variable      "Tag"
-        Value         "PWM1a"
+        Value         "PWM_a1"
         Show          off
       }
       Parameter {
@@ -294,53 +591,15 @@ Plecs {
     }
     Component {
       Type          From
-      Name          "From1"
-      Show          off
+      Name          "From_FET_a2"
+      Show          on
       Position      [485, 380]
       Direction     right
       Flipped       off
       LabelPosition south
       Parameter {
         Variable      "Tag"
-        Value         "PWM1b"
-        Show          off
-      }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
-      }
-    }
-    Component {
-      Type          From
-      Name          "From2"
-      Show          off
-      Position      [730, 315]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "PWM_Up"
-        Show          off
-      }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
-      }
-    }
-    Component {
-      Type          From
-      Name          "From3"
-      Show          off
-      Position      [735, 380]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "PWM_Down"
+        Value         "PWM_a2"
         Show          off
       }
       Parameter {
@@ -351,8 +610,8 @@ Plecs {
     }
     Component {
       Type          Goto
-      Name          "Goto"
-      Show          off
+      Name          "Goto_Ia"
+      Show          on
       Position      [435, 275]
       Direction     right
       Flipped       off
@@ -369,14 +628,913 @@ Plecs {
       }
     }
     Component {
+      Type          From
+      Name          "From_FET_b1"
+      Show          on
+      Position      [485, 495]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_b1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_FET_b2"
+      Show          on
+      Position      [485, 565]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_b2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_Ib"
+      Show          on
+      Position      [435, 460]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Ib"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_FET_c1"
+      Show          on
+      Position      [485, 680]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_c1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_FET_c2"
+      Show          on
+      Position      [485, 750]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_c2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_Ic"
+      Show          on
+      Position      [435, 645]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Ic"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_FET_d1"
+      Show          on
+      Position      [485, 865]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_d1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_FET_d2"
+      Show          on
+      Position      [485, 935]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_d2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_Id"
+      Show          on
+      Position      [435, 830]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Id"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_FET_c"
+      Show          on
+      Position      [800, 315]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_Up"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_FET_d"
+      Show          on
+      Position      [800, 380]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_Down"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_Vs"
+      Show          on
+      Position      [255, 385]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Vs"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux"
+      Show          on
+      Position      [1085, 750]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "5"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_Vs"
+      Show          on
+      Position      [1030, 720]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Vs"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_Ia"
+      Show          on
+      Position      [990, 740]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Ia"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_Ib"
+      Show          on
+      Position      [945, 750]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Ib"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_Ic"
+      Show          on
+      Position      [900, 760]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Ic"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_Id"
+      Show          on
+      Position      [855, 770]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Id"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_Grid"
+      Show          on
+      Position      [1185, 750]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Grid_Sampling"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "MuxRec"
+      Show          on
+      Position      [1085, 830]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "7"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_Vs2"
+      Show          on
+      Position      [1015, 800]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Vs"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_IaSum"
+      Show          on
+      Position      [965, 810]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Isum"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_Iar"
+      Show          on
+      Position      [910, 820]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Ia"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_Ibr"
+      Show          on
+      Position      [865, 830]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Ib"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_Icr"
+      Show          on
+      Position      [820, 840]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Ic"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_Idr"
+      Show          on
+      Position      [925, 850]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Id"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_Rec"
+      Show          on
+      Position      [1185, 830]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Record_Signals"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_Grid"
+      Show          on
+      Position      [980, 920]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Grid_Sampling"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Dll
+      Name          "DLL"
+      Show          on
+      Position      [1080, 920]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Filename"
+        Value         "pfc_tcm"
+        Show          off
+      }
+      Parameter {
+        Variable      "SampleTime"
+        Value         "5e-8"
+        Show          off
+      }
+      Parameter {
+        Variable      "OutputDelay"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Parameters"
+        Value         "[1.25e-6,0,10,50e-6,120,0]"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_PWM"
+      Show          on
+      Position      [1210, 920]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_Signals"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_PWM"
+      Show          on
+      Position      [735, 1075]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_Signals"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux"
+      Show          on
+      Position      [795, 1075]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "12"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_PWM_a1"
+      Show          on
+      Position      [855, 1020]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_a1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_PWM_b1"
+      Show          on
+      Position      [905, 1030]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_b1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_PWM_c1"
+      Show          on
+      Position      [955, 1040]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_c1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_PWM_d1"
+      Show          on
+      Position      [1005, 1050]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_d1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_PWM_a2"
+      Show          on
+      Position      [1065, 1060]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_a2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_PWM_b2"
+      Show          on
+      Position      [1115, 1070]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_b2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_PWM_c2"
+      Show          on
+      Position      [1165, 1080]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_c2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_PWM_d2"
+      Show          on
+      Position      [1205, 1090]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_d2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_PWM_Up"
+      Show          on
+      Position      [1085, 1100]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_Up"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_PWM_Down"
+      Show          on
+      Position      [1015, 1110]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM_Down"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_I_sum"
+      Show          on
+      Position      [945, 1120]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Isum"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto_Pol"
+      Show          on
+      Position      [860, 1130]
+      Direction     right
+      Flipped       off
+      LabelPosition northeast
+      Parameter {
+        Variable      "Tag"
+        Value         "Pol"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          ToFile
+      Name          "ToFile"
+      Show          on
+      Position      [615, 1075]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Filename"
+        Value         "pfc_tcm_ac"
+        Show          off
+        Evaluate      off
+      }
+      Parameter {
+        Variable      "FileType"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "WriteSignalNames"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "SampleTime"
+        Value         "1e-7"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_TF"
+      Show          on
+      Position      [510, 1075]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Record_Signals"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From_SC"
+      Show          on
+      Position      [245, 210]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Record_Signals"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
       Type          Scope
       Name          "Scope"
       Show          on
-      Position      [325, 210]
+      Position      [305, 210]
       Direction     up
       Flipped       off
       LabelPosition south
-      Location      [-1707, 23; 0, 941]
+      Location      [0, 23; 1707, 941]
       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAAAAAAAAPwCAAAAA/sAAAAQAFoAbwBvA"
 "G0AQQByAGUAYQAAAAAA/////wAAAEwA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
 "///wAAAJcA////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAACXAP///wAAAAMAAAAAAAAAAPw"
@@ -384,9 +1542,9 @@ Plecs {
 "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
 "AAAAA=="
       SavedViews    "AAAAAgAAAAA="
-      HeaderState   "AAAA/wAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAL/gMAAAAJAAAAC"
-"AAAAJYAAAADAAAAlgAAAAIAAACWAAAAAQAAAJYAAAAHAAAAlgAAAAYAAACWAAAABQAAAJYAAAAEAA"
-"AAlgAAAAkAAACWAAABKQAAAAsBAAABAAAAAAAAAAAAAAAAlv////8AAACBAAAAAAAAAAsAAAEGAAA"
+      HeaderState   "AAAA/wAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAL/gMAAAAJAAAAB"
+"AAAAJYAAAAFAAAAlgAAAAYAAACWAAAABwAAAJYAAAAIAAAAlgAAAAkAAACWAAAAAQAAAJYAAAACAA"
+"AAlgAAAAMAAACWAAABKQAAAAsBAAABAAAAAAAAAAAAAAAAlv////8AAACBAAAAAAAAAAsAAAEGAAA"
 "AAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAA"
 "AAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAA"
 "AAjAAAAAQAAAAAAAAPoAAAAACM="
@@ -395,7 +1553,7 @@ Plecs {
       TimeRange     "0.0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "0"
+      Open          "1"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    "Time / s"
@@ -430,125 +1588,25 @@ Plecs {
       }
     }
     Component {
-      Type          From
-      Name          "From4"
-      Show          off
-      Position      [210, 505]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "Ia"
-        Show          off
-      }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
-      }
-    }
-    Component {
       Type          Voltmeter
-      Name          "Vm1"
+      Name          "Vm2"
       Show          on
-      Position      [265, 395]
+      Position      [1015, 350]
       Direction     up
       Flipped       off
       LabelPosition west
     }
     Component {
       Type          Goto
-      Name          "Goto1"
-      Show          off
-      Position      [315, 395]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "Vs"
-        Show          off
-      }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
-      }
-    }
-    Component {
-      Type          From
-      Name          "From5"
-      Show          off
-      Position      [210, 475]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "Vs"
-        Show          off
-      }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
-      }
-    }
-    Component {
-      Type          Dll
-      Name          "DLL"
+      Name          "Goto_Vs1"
       Show          on
-      Position      [525, 490]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Filename"
-        Value         "pfc_tcm"
-        Show          off
-      }
-      Parameter {
-        Variable      "SampleTime"
-        Value         "1e-7"
-        Show          off
-      }
-      Parameter {
-        Variable      "OutputDelay"
-        Value         "0"
-        Show          off
-      }
-      Parameter {
-        Variable      "Parameters"
-        Value         "[5e-6,0,10,50e-6,100,0]"
-        Show          off
-      }
-    }
-    Component {
-      Type          SignalMux
-      Name          "Mux"
-      Show          off
-      Position      [245, 490]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Width"
-        Value         "2"
-        Show          off
-      }
-    }
-    Component {
-      Type          Goto
-      Name          "Goto2"
-      Show          off
-      Position      [280, 490]
+      Position      [1060, 350]
       Direction     right
       Flipped       off
       LabelPosition south
       Parameter {
         Variable      "Tag"
-        Value         "Grid_Samplings"
+        Value         "Vcap"
         Show          off
       }
       Parameter {
@@ -559,15 +1617,15 @@ Plecs {
     }
     Component {
       Type          From
-      Name          "From6"
-      Show          off
-      Position      [460, 490]
+      Name          "From_Vcap"
+      Show          on
+      Position      [995, 870]
       Direction     right
       Flipped       off
       LabelPosition south
       Parameter {
         Variable      "Tag"
-        Value         "Grid_Samplings"
+        Value         "Vcap"
         Show          off
       }
       Parameter {
@@ -576,323 +1634,432 @@ Plecs {
         Show          off
       }
     }
-    Component {
-      Type          Goto
-      Name          "Goto3"
-      Show          off
-      Position      [600, 490]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "PWM_Signals"
-        Show          off
+    Connection {
+      Type          Wire
+      SrcComponent  "La2"
+      SrcTerminal   1
+      Points        [300, 530]
+      Branch {
+        Points        [300, 345]
+        Branch {
+          DstComponent  "La1"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [215, 345]
+          Branch {
+            DstComponent  "Vm1"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [135, 345]
+            DstComponent  "V_ac"
+            DstTerminal   1
+          }
+        }
       }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
-      }
-    }
-    Component {
-      Type          SignalDemux
-      Name          "Demux"
-      Show          off
-      Position      [805, 490]
-      Direction     right
-      Flipped       on
-      LabelPosition south
-      Parameter {
-        Variable      "Width"
-        Value         "4"
-        Show          off
-      }
-    }
-    Component {
-      Type          From
-      Name          "From7"
-      Show          off
-      Position      [755, 490]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "PWM_Signals"
-        Show          off
-      }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
+      Branch {
+        Points        [300, 715]
+        Branch {
+          DstComponent  "La3"
+          DstTerminal   1
+        }
+        Branch {
+          DstComponent  "La4"
+          DstTerminal   1
+        }
       }
     }
-    Component {
-      Type          Goto
-      Name          "Goto4"
-      Show          off
-      Position      [845, 475]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "PWM1a"
-        Show          off
+    Connection {
+      Type          Wire
+      SrcComponent  "FETD2_1"
+      SrcTerminal   1
+      Points        [530, 345]
+      Branch {
+        DstComponent  "FETD1_1"
+        DstTerminal   2
       }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
+      Branch {
+        DstComponent  "ILa1"
+        DstTerminal   2
       }
     }
-    Component {
-      Type          Goto
-      Name          "Goto5"
-      Show          off
-      Position      [845, 485]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "PWM1b"
-        Show          off
+    Connection {
+      Type          Signal
+      SrcComponent  "ILa1"
+      SrcTerminal   3
+      DstComponent  "Goto_Ia"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "FETD2_2"
+      SrcTerminal   1
+      Points        [530, 530]
+      Branch {
+        DstComponent  "FETD1_2"
+        DstTerminal   2
       }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
+      Branch {
+        DstComponent  "ILa2"
+        DstTerminal   2
       }
     }
-    Component {
-      Type          Goto
-      Name          "Goto6"
-      Show          off
-      Position      [845, 495]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "PWM_Up"
-        Show          off
+    Connection {
+      Type          Signal
+      SrcComponent  "ILa2"
+      SrcTerminal   3
+      Points        [390, 460]
+      DstComponent  "Goto_Ib"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "FETD2_3"
+      SrcTerminal   1
+      Points        [530, 715]
+      Branch {
+        DstComponent  "FETD1_3"
+        DstTerminal   2
       }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
+      Branch {
+        DstComponent  "ILa3"
+        DstTerminal   2
       }
     }
-    Component {
-      Type          Goto
-      Name          "Goto7"
-      Show          off
-      Position      [845, 505]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "PWM_Down"
-        Show          off
+    Connection {
+      Type          Signal
+      SrcComponent  "ILa3"
+      SrcTerminal   3
+      Points        [390, 645]
+      DstComponent  "Goto_Ic"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "FETD2_4"
+      SrcTerminal   1
+      Points        [530, 900]
+      Branch {
+        DstComponent  "FETD1_4"
+        DstTerminal   2
       }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
+      Branch {
+        DstComponent  "ILa4"
+        DstTerminal   2
       }
     }
-    Component {
-      Type          From
-      Name          "From8"
-      Show          off
-      Position      [270, 210]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "Tag"
-        Value         "Grid_Samplings"
-        Show          off
+    Connection {
+      Type          Signal
+      SrcComponent  "ILa4"
+      SrcTerminal   3
+      Points        [390, 830]
+      DstComponent  "Goto_Id"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "FETD1_1"
+      SrcTerminal   1
+      Points        [530, 275; 700, 275]
+      Branch {
+        Points        [855, 275]
+        Branch {
+          DstComponent  "FETD3"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [965, 275]
+          Branch {
+            DstComponent  "C1"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [1015, 275]
+            Branch {
+              Points        [1130, 275]
+              DstComponent  "R1"
+              DstTerminal   1
+            }
+            Branch {
+              DstComponent  "Vm2"
+              DstTerminal   1
+            }
+          }
+        }
       }
-      Parameter {
-        Variable      "Visibility"
-        Value         "1"
-        Show          off
+      Branch {
+        Points        [700, 460]
+        Branch {
+          Points        [530, 460]
+          DstComponent  "FETD1_2"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [700, 645]
+          Branch {
+            Points        [530, 645]
+            DstComponent  "FETD1_3"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [700, 830; 530, 830]
+            DstComponent  "FETD1_4"
+            DstTerminal   1
+          }
+        }
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "FETD2_1"
+      SrcTerminal   2
+      Points        [530, 415; 760, 415]
+      Branch {
+        Points        [855, 415]
+        Branch {
+          DstComponent  "FETD4"
+          DstTerminal   2
+        }
+        Branch {
+          Points        [965, 415]
+          Branch {
+            DstComponent  "C1"
+            DstTerminal   2
+          }
+          Branch {
+            Points        [1015, 415]
+            Branch {
+              Points        [1130, 415]
+              DstComponent  "R1"
+              DstTerminal   2
+            }
+            Branch {
+              DstComponent  "Vm2"
+              DstTerminal   2
+            }
+          }
+        }
+      }
+      Branch {
+        Points        [760, 600]
+        Branch {
+          Points        [530, 600]
+          DstComponent  "FETD2_2"
+          DstTerminal   2
+        }
+        Branch {
+          Points        [760, 785]
+          Branch {
+            Points        [530, 785]
+            DstComponent  "FETD2_3"
+            DstTerminal   2
+          }
+          Branch {
+            Points        [760, 970; 530, 970]
+            DstComponent  "FETD2_4"
+            DstTerminal   2
+          }
+        }
       }
     }
     Connection {
       Type          Wire
       SrcComponent  "FETD3"
       SrcTerminal   2
-      Points        [770, 360]
+      Points        [855, 350]
       Branch {
         DstComponent  "FETD4"
         DstTerminal   1
       }
       Branch {
-        Points        [625, 360; 625, 435; 265, 435]
+        Points        [625, 350; 625, 435]
         Branch {
-          Points        [170, 435]
-          DstComponent  "V_ac"
-          DstTerminal   2
+          Points        [215, 435]
+          Branch {
+            DstComponent  "Vm1"
+            DstTerminal   2
+          }
+          Branch {
+            Points        [135, 435]
+            DstComponent  "V_ac"
+            DstTerminal   2
+          }
         }
-        Branch {
-          DstComponent  "Vm1"
-          DstTerminal   2
-        }
-      }
-    }
-    Connection {
-      Type          Wire
-      SrcComponent  "FETD1"
-      SrcTerminal   1
-      Points        [530, 270; 770, 270]
-      Branch {
-        DstComponent  "FETD3"
-        DstTerminal   1
-      }
-      Branch {
-        Points        [880, 270]
-        Branch {
-          DstComponent  "C1"
-          DstTerminal   1
-        }
-        Branch {
-          Points        [945, 270]
-          DstComponent  "R1"
-          DstTerminal   1
-        }
-      }
-    }
-    Connection {
-      Type          Wire
-      SrcComponent  "FETD2"
-      SrcTerminal   2
-      Points        [530, 420; 770, 420]
-      Branch {
-        DstComponent  "FETD4"
-        DstTerminal   2
-      }
-      Branch {
-        Points        [880, 420]
-        Branch {
-          DstComponent  "C1"
-          DstTerminal   2
-        }
-        Branch {
-          Points        [945, 420]
-          DstComponent  "R1"
-          DstTerminal   2
-        }
-      }
-    }
-    Connection {
-      Type          Wire
-      SrcComponent  "La"
-      SrcTerminal   2
-      DstComponent  "ILa"
-      DstTerminal   1
-    }
-    Connection {
-      Type          Wire
-      SrcComponent  "FETD2"
-      SrcTerminal   1
-      Points        [530, 345]
-      Branch {
-        DstComponent  "FETD1"
-        DstTerminal   2
-      }
-      Branch {
-        DstComponent  "ILa"
-        DstTerminal   2
       }
     }
     Connection {
       Type          Signal
-      SrcComponent  "From"
+      SrcComponent  "From_FET_a1"
       SrcTerminal   1
-      DstComponent  "FETD1"
+      DstComponent  "FETD1_1"
       DstTerminal   3
     }
     Connection {
       Type          Signal
-      SrcComponent  "From1"
+      SrcComponent  "From_FET_a2"
       SrcTerminal   1
-      DstComponent  "FETD2"
+      DstComponent  "FETD2_1"
       DstTerminal   3
     }
     Connection {
       Type          Signal
-      SrcComponent  "From2"
+      SrcComponent  "From_FET_b1"
+      SrcTerminal   1
+      DstComponent  "FETD1_2"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_FET_b2"
+      SrcTerminal   1
+      DstComponent  "FETD2_2"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_FET_c1"
+      SrcTerminal   1
+      DstComponent  "FETD1_3"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_FET_c2"
+      SrcTerminal   1
+      DstComponent  "FETD2_3"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_FET_d1"
+      SrcTerminal   1
+      DstComponent  "FETD1_4"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_FET_d2"
+      SrcTerminal   1
+      DstComponent  "FETD2_4"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_FET_c"
       SrcTerminal   1
       DstComponent  "FETD3"
       DstTerminal   3
     }
     Connection {
       Type          Signal
-      SrcComponent  "From3"
+      SrcComponent  "From_FET_d"
       SrcTerminal   1
       DstComponent  "FETD4"
       DstTerminal   3
     }
     Connection {
       Type          Signal
-      SrcComponent  "ILa"
-      SrcTerminal   3
-      Points        [390, 275]
-      DstComponent  "Goto"
-      DstTerminal   1
-    }
-    Connection {
-      Type          Wire
-      SrcComponent  "V_ac"
-      SrcTerminal   1
-      Points        [170, 345; 265, 345]
-      Branch {
-        DstComponent  "La"
-        DstTerminal   1
-      }
-      Branch {
-        DstComponent  "Vm1"
-        DstTerminal   1
-      }
-    }
-    Connection {
-      Type          Signal
       SrcComponent  "Vm1"
       SrcTerminal   3
-      DstComponent  "Goto1"
+      DstComponent  "Goto_Vs"
       DstTerminal   1
     }
     Connection {
       Type          Signal
-      SrcComponent  "From4"
+      SrcComponent  "From_Vs"
       SrcTerminal   1
-      Points        [225, 505; 225, 495]
-      DstComponent  "Mux"
-      DstTerminal   3
-    }
-    Connection {
-      Type          Signal
-      SrcComponent  "From5"
-      SrcTerminal   1
-      Points        [225, 475; 225, 485]
+      Points        [1070, 720]
       DstComponent  "Mux"
       DstTerminal   2
     }
     Connection {
       Type          Signal
+      SrcComponent  "From_Ia"
+      SrcTerminal   1
+      DstComponent  "Mux"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_Ib"
+      SrcTerminal   1
+      DstComponent  "Mux"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_Ic"
+      SrcTerminal   1
+      DstComponent  "Mux"
+      DstTerminal   5
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_Id"
+      SrcTerminal   1
+      DstComponent  "Mux"
+      DstTerminal   6
+    }
+    Connection {
+      Type          Signal
       SrcComponent  "Mux"
       SrcTerminal   1
-      DstComponent  "Goto2"
+      DstComponent  "Goto_Grid"
       DstTerminal   1
     }
     Connection {
       Type          Signal
-      SrcComponent  "From6"
+      SrcComponent  "From_Vs2"
+      SrcTerminal   1
+      DstComponent  "MuxRec"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_IaSum"
+      SrcTerminal   1
+      DstComponent  "MuxRec"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_Iar"
+      SrcTerminal   1
+      DstComponent  "MuxRec"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_Ibr"
+      SrcTerminal   1
+      DstComponent  "MuxRec"
+      DstTerminal   5
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_Icr"
+      SrcTerminal   1
+      DstComponent  "MuxRec"
+      DstTerminal   6
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_Idr"
+      SrcTerminal   1
+      DstComponent  "MuxRec"
+      DstTerminal   7
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "MuxRec"
+      SrcTerminal   1
+      DstComponent  "Goto_Rec"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_Grid"
       SrcTerminal   1
       DstComponent  "DLL"
       DstTerminal   1
@@ -901,12 +2068,12 @@ Plecs {
       Type          Signal
       SrcComponent  "DLL"
       SrcTerminal   2
-      DstComponent  "Goto3"
+      DstComponent  "Goto_PWM"
       DstTerminal   1
     }
     Connection {
       Type          Signal
-      SrcComponent  "From7"
+      SrcComponent  "From_PWM"
       SrcTerminal   1
       DstComponent  "Demux"
       DstTerminal   1
@@ -915,37 +2082,143 @@ Plecs {
       Type          Signal
       SrcComponent  "Demux"
       SrcTerminal   2
-      DstComponent  "Goto4"
+      DstComponent  "Goto_PWM_a1"
       DstTerminal   1
     }
     Connection {
       Type          Signal
       SrcComponent  "Demux"
       SrcTerminal   3
-      DstComponent  "Goto5"
+      DstComponent  "Goto_PWM_b1"
       DstTerminal   1
     }
     Connection {
       Type          Signal
       SrcComponent  "Demux"
       SrcTerminal   4
-      DstComponent  "Goto6"
+      DstComponent  "Goto_PWM_c1"
       DstTerminal   1
     }
     Connection {
       Type          Signal
       SrcComponent  "Demux"
       SrcTerminal   5
-      DstComponent  "Goto7"
+      DstComponent  "Goto_PWM_d1"
       DstTerminal   1
     }
     Connection {
       Type          Signal
-      SrcComponent  "From8"
+      SrcComponent  "Demux"
+      SrcTerminal   6
+      DstComponent  "Goto_PWM_a2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   7
+      DstComponent  "Goto_PWM_b2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   8
+      DstComponent  "Goto_PWM_c2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   9
+      DstComponent  "Goto_PWM_d2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   10
+      DstComponent  "Goto_PWM_Up"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   11
+      DstComponent  "Goto_PWM_Down"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   12
+      DstComponent  "Goto_I_sum"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux"
+      SrcTerminal   13
+      DstComponent  "Goto_Pol"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_TF"
+      SrcTerminal   1
+      DstComponent  "ToFile"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_SC"
       SrcTerminal   1
       DstComponent  "Scope"
       DstTerminal   1
     }
+    Connection {
+      Type          Wire
+      SrcComponent  "La4"
+      SrcTerminal   2
+      DstComponent  "ILa4"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "La1"
+      SrcTerminal   2
+      DstComponent  "ILa1"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "La2"
+      SrcTerminal   2
+      DstComponent  "ILa2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "La3"
+      SrcTerminal   2
+      DstComponent  "ILa3"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Vm2"
+      SrcTerminal   3
+      DstComponent  "Goto_Vs1"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From_Vcap"
+      SrcTerminal   1
+      Points        [1040, 870; 1040, 860]
+      DstComponent  "MuxRec"
+      DstTerminal   8
+    }
   }
 }
-DemoSignature "0qAPpGOmKQy8VJPivXfTPjSWpS04L3v+NPO8NBhEsAc="
+DemoSignature "5E9xF3f6oAjXvgYYJcrMo4nxyAC4BHph+RDzNAVFli8="

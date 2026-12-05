@@ -34,34 +34,18 @@
             "detail": "gcc -shared -> 06_Sim_model/pfc_tcm.dll"
         },
         {
-            "label": "build pfc_tcm.dll (debug)",
-            "type": "cppbuild",
-            "command": "D:/Software/msys64/ucrt64/bin/gcc.exe",
+            "label": "THD analysis (MATLAB)",
+            "type": "shell",
+            "command": "D:/MATLAB/R2026b/bin/matlab.exe",
             "args": [
-                "-O2",
-                "-Wall",
-                "-Wextra",
-                "-std=c99",
-                "-shared",
-                "-static-libgcc",
-                "-DPFC_TCM_DEBUG_OUTPUTS=1",
-                "-I${workspaceFolder}/00_Include",
-                "-o",
-                "${workspaceFolder}/06_Sim_model/pfc_tcm.dll",
-                "${workspaceFolder}/02_Algorithm/PFC_TCM.c",
-                "${workspaceFolder}/05_Main/main.c"
+                "-batch",
+                "main"
             ],
             "options": {
-                "cwd": "${workspaceFolder}",
-                "env": {
-                    "PATH": "D:/Software/msys64/ucrt64/bin;${env:SystemRoot}/System32;${env:SystemRoot}"
-                }
+                "cwd": "${workspaceFolder}/07_Analysis"
             },
-            "problemMatcher": [
-                "$gcc"
-            ],
-            "group": "build",
-            "detail": "输出 7 路：多出极性 / 斩波状态 / i_cond"
+            "problemMatcher": [],
+            "detail": "读 06_Sim_model/pfc_tcm_ac.csv，出 THD 指标与 fig_thd1/2.png"
         },
         {
             "label": "open PLECS model",
