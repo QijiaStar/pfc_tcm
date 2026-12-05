@@ -1,0 +1,77 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build pfc_tcm.dll",
+            "type": "cppbuild",
+            "command": "D:/Software/msys64/ucrt64/bin/gcc.exe",
+            "args": [
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-std=c99",
+                "-shared",
+                "-static-libgcc",
+                "-I${workspaceFolder}/00_Include",
+                "-o",
+                "${workspaceFolder}/06_Sim_model/pfc_tcm.dll",
+                "${workspaceFolder}/02_Algorithm/PFC_TCM.c",
+                "${workspaceFolder}/05_Main/main.c"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "D:/Software/msys64/ucrt64/bin;${env:SystemRoot}/System32;${env:SystemRoot}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "gcc -shared -> 06_Sim_model/pfc_tcm.dll"
+        },
+        {
+            "label": "build pfc_tcm.dll (debug)",
+            "type": "cppbuild",
+            "command": "D:/Software/msys64/ucrt64/bin/gcc.exe",
+            "args": [
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-std=c99",
+                "-shared",
+                "-static-libgcc",
+                "-DPFC_TCM_DEBUG_OUTPUTS=1",
+                "-I${workspaceFolder}/00_Include",
+                "-o",
+                "${workspaceFolder}/06_Sim_model/pfc_tcm.dll",
+                "${workspaceFolder}/02_Algorithm/PFC_TCM.c",
+                "${workspaceFolder}/05_Main/main.c"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "D:/Software/msys64/ucrt64/bin;${env:SystemRoot}/System32;${env:SystemRoot}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build",
+            "detail": "输出 7 路：多出极性 / 斩波状态 / i_cond"
+        },
+        {
+            "label": "open PLECS model",
+            "type": "shell",
+            "command": "${workspaceFolder}\\06_Sim_model\\PFC_LLC_OpenLoop.plecs",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "用 PLECS 打开 06_Sim_model 里的模型"
+        }
+    ]
+}
