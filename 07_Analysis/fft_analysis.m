@@ -13,7 +13,11 @@
 clear; clc; close all;
 
 %% ---------------- 0. 参数 ----------------
-csvFile = fullfile('..', '06_Sim_model', 'pfc_tcm_ac.csv');
+% 数据文件：默认读 pfc_tcm_ac.csv；想分析别的数据先在工作区定义 CSV_FILE 再运行本脚本
+if ~exist('CSV_FILE', 'var')
+    CSV_FILE = fullfile('..', '06_Sim_model', 'pfc_tcm_ac.csv');
+end
+csvFile = CSV_FILE;
 fLine   = 50;            % 工频 [Hz]
 nCycle  = 4;             % 画图/分析窗口 = 最后 4 个工频周期
 nHarmLF = 40;            % 谐波柱状图与低频 THD 统计到 40 次（2 kHz）
@@ -181,14 +185,14 @@ hLine = gobjects(1, 4);
 for k = 1:4
     hLine(k) = plot(tz, iAW(i0:i1, k), 'LineWidth', 0.9, 'Color', CM(k, :));
 end
-hSum = plot(tz, iW(i0:i1), 'Color', cG, 'LineWidth', 1.2);
+hSum = plot(tz, iW(i0:i1), 'Color', [0.2 0.2 0.2], 'LineWidth', 0.9);
 hold(ax, 'off');
 styleAx(ax);
 xlabel('Time (ms)');
 ylabel('Current (A)');
 title('(c) Arm currents (zoom at line peak)', 'FontWeight', 'bold');
 lg = legend([hLine hSum], {'i_{La1}', 'i_{La2}', 'i_{La3}', 'i_{La4}', 'i_{ac}'}, ...
-    'Location', 'eastoutside', 'Box', 'off', 'FontSize', 7);
+    'Location', 'southoutside', 'Orientation', 'horizontal', 'Box', 'off', 'FontSize', 7);
 xlim([tz(1) tz(end)]);
 
 % (d) 母线电容电压 -------------------------------------------------------
