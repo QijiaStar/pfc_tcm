@@ -1,9 +1,9 @@
-Plecs {
+﻿Plecs {
   Name          "PFC_LLC_OpenLoop"
   Version       "4.7"
   CircuitModel  "DiscStateSpace"
   StartTime     "0.0"
-  TimeSpan      "0.1"
+  TimeSpan      "0.5"
   Timeout       ""
   Solver        "FixedStepDiscrete"
   MaxStep       "5e-8"
@@ -47,7 +47,7 @@ Plecs {
   ScriptsDialogGeometry ""
   ScriptsDialogSplitterPos "0"
   Schematic {
-    Location      [0, 23; 1707, 923]
+    Location      [0, 26; 1707, 926]
     ZoomFactor    0.999997
     SliderPosition [0, -1]
     ShowBrowser   off
@@ -552,7 +552,7 @@ Plecs {
       }
       Parameter {
         Variable      "v_init"
-        Value         "800"
+        Value         "950"
         Show          off
       }
     }
@@ -566,7 +566,7 @@ Plecs {
       LabelPosition east
       Parameter {
         Variable      "R"
-        Value         "50"
+        Value         "20"
         Show          off
       }
     }
@@ -1174,7 +1174,7 @@ Plecs {
       }
       Parameter {
         Variable      "Parameters"
-        Value         "[1.25e-6,0,10,50e-6,120,0]"
+        Value         "[4.13e-6,0,10,50e-6,120,0]"
         Show          off
       }
     }
@@ -1484,7 +1484,7 @@ Plecs {
       }
       Parameter {
         Variable      "SampleTime"
-        Value         "1e-7"
+        Value         "5e-7"
         Show          off
       }
     }
@@ -2221,4 +2221,4 @@ Plecs {
     }
   }
 }
-DemoSignature "ebHeFJyg+7x8gK/FfdP3ugbtlzwv8GbgezAP7WOoO2k="
+DemoSignature "8JJd3lGTxUCb3j8eaFZUWank5VUsu79J2toCEQQWzdo="

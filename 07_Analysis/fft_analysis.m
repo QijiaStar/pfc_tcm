@@ -344,9 +344,10 @@ text(0.03, 0.06, sprintf('mean %.1f V, ripple %.1f V_{pp}', ...
 ax = nexttile(tl);
 drawSpectrumBars(ax, S1, hBand1, c1);
 title(ax, '(e) i_{ac} spectrum', 'FontWeight', 'bold');
-text(ax, 0.03, 0.965, {sprintf('THD_{0-50} = %.2f %%', S1.b1.thd), ...
-                       sprintf('THD_{0-2000} = %.2f %%', S1.b2.thd)}, ...
-    'Units', 'normalized', 'FontSize', 7, 'VerticalAlignment', 'top', ...
+text(ax, 0.03, 0.975, {sprintf('THD_{0-50} = %.2f %%', S1.b1.thd), ...
+                       sprintf('THD_{0-2000} = %.2f %%', S1.b2.thd), ...
+                       sprintf('THD_{0-%d} = %.2f %%', S1.hExtra(1), S1.bExtra{1}.thd)}, ...
+    'Units', 'normalized', 'FontSize', 6.3, 'VerticalAlignment', 'top', ...
     'BackgroundColor', 'w', 'Margin', 1);
 drawLegendKey(ax, c1);
 
@@ -354,14 +355,16 @@ drawLegendKey(ax, c1);
 ax = nexttile(tl);
 drawSpectrumBars(ax, S2, hBand1, c2);
 title(ax, '(f) i_{La1} spectrum', 'FontWeight', 'bold');
-text(ax, 0.03, 0.965, {sprintf('THD_{0-50} = %.2f %%', S2.b1.thd), ...
-                       sprintf('THD_{0-2000} = %.2f %%', S2.b2.thd)}, ...
-    'Units', 'normalized', 'FontSize', 7, 'VerticalAlignment', 'top', ...
+text(ax, 0.03, 0.975, {sprintf('THD_{0-50} = %.2f %%', S2.b1.thd), ...
+                       sprintf('THD_{0-2000} = %.2f %%', S2.b2.thd), ...
+                       sprintf('THD_{0-%d} = %.2f %%', S2.hExtra(1), S2.bExtra{1}.thd)}, ...
+    'Units', 'normalized', 'FontSize', 6.3, 'VerticalAlignment', 'top', ...
     'BackgroundColor', 'w', 'Margin', 1);
 drawLegendKey(ax, c2);
 
 title(tl, sprintf(['4-phase interleaved totem-pole PFC  —  ' ...
-    'window: last %g line cycles (%.0f ms),  \\Deltaf = %.0f Hz  [THD bands: 0–50th, 0–2000th]'], ...
+    'window: last %g line cycles (%.0f ms),  \\Deltaf = %.0f Hz  ' ...
+    '[THD bands: 0–50th, 0–2000th, 0–20000th]'], ...
     nCycleUse, 1e3 * Nfft * dt, df), 'FontName', fontName, 'FontSize', 9);
 
 if EXPORT_FIG
@@ -422,15 +425,22 @@ end
 
 % 组 2 的上限不能超过 Nyquist 频率，否则下标会越界
 % （+1e-9 吸收浮点误差：fs 从 dt 反算出来可能略小于 1e4，导致 100 次被 floor 成 99）
-hMax2 = min(hMax2, floor((0.5 * fs) / fLine + 1e-9));
+% Nyquist 频率对应的最高谐波次数（用 round 而不是 floor：fs 由 dt 反算会有 1e-16 级误差，
+% 本数据 fs = 2 MHz 时 20000 次正好是 Nyquist，floor 会把它压成 19999）
+hAll  = round(min(0.5 * fs, (numel(A) - 1) * df) / fLine);
+hMax2 = min(hMax2, hAll);
 hMax1 = min(hMax1, hMax2);
 
 % 0..hMax2 次谐波各自落在哪条谱线上（kh 是列向量，1-based 下标）
 kh = round((0:hMax2).' * fLine / df) + 1;
 
 % 给每条谱线打标记：true = 整数次谐波，false = 间谐波
+% 注意：标记要一直打到 Nyquist（hAll），不能只打到 hMax2，
+%       否则 4000/5000 次这些附加频带里的整数次谐波会被误判成间谐波。
+khAll = round((0:hAll).' * fLine / df) + 1;
+khAll = khAll(khAll <= numel(A));
 isHarm = false(numel(A), 1);
-isHarm(kh) = true;
+isHarm(khAll) = true;
 
 % 各次谐波幅值：Ah(h+1) 就是 h 次谐波幅值
 Ah = A(kh);
@@ -450,9 +460,20 @@ end
 
 S.f = f;  S.A = A;  S.df = df;  S.k1 = k1;
 S.Ah = Ah;  S.ihg = ihg;
-S.hMax1 = hMax1;  S.hMax2 = hMax2;
+S.hMax1 = hMax1;  S.hMax2 = hMax2;  S.hAll = hAll;
 S.b1 = bandMetrics(A, f, k1, isHarm, hMax1 * fLine);
 S.b2 = bandMetrics(A, f, k1, isHarm, hMax2 * fLine);
+
+% 附加频带：全带 = Nyquist（本数据 20000 次 = 1 MHz）。
+% 为什么需要它：单相开关频率 53~242 kHz（1060~4840 次），四相交错后的主纹波
+% 4f_sw = 212~968 kHz（4250~19360 次），2000 次（100 kHz）根本包不住开关纹波，
+% 只有算到 Nyquist 才是"物理全带"的 THD。
+hExtra = hAll;
+S.hExtra = hExtra;
+S.bExtra = cell(1, numel(hExtra));
+for q = 1:numel(hExtra)
+    S.bExtra{q} = bandMetrics(A, f, k1, isHarm, hExtra(q) * fLine);
+end
 end
 
 % ------------------------------------------------------------------------
@@ -498,6 +519,17 @@ fprintf('  组 1 (0~%d 次) : THD = %6.2f %%   [谐波 %.2f | 间谐波 %.2f | �
     S.hMax1, S.b1.thd, S.b1.h, S.b1.i, S.b1.dc);
 fprintf('  组 2 (0~%d 次): THD = %6.2f %%   [谐波 %.2f | 间谐波 %.2f | 直流 %.2f]\n', ...
     S.hMax2, S.b2.thd, S.b2.h, S.b2.i, S.b2.dc);
+
+% 附加频带：看开关纹波要算到第几次谐波才被真正包进来
+for q = 1:numel(S.hExtra)
+    if S.hExtra(q) >= S.hAll
+        tag = sprintf('全带 (0~%d 次 = Nyquist)', S.hExtra(q));
+    else
+        tag = sprintf('附加 (0~%d 次, %g kHz)', S.hExtra(q), S.hExtra(q) * fLine / 1e3);
+    end
+    fprintf('  %s: THD = %6.2f %%   [谐波 %.2f | 间谐波 %.2f | 直流 %.2f]\n', ...
+        tag, S.bExtra{q}.thd, S.bExtra{q}.h, S.bExtra{q}.i, S.bExtra{q}.dc);
+end
 
 % 传统 THD（只取整数次谐波，不含直流/间谐波），便于与老代码结果对照
 kh1 = round((2:S.hMax1).' * fLine / S.df) + 1;
@@ -574,7 +606,7 @@ function drawLegendKey(ax, col)
 % 让这块 axes 比同排面板矮一截。手绘色块 + 文字可以精确控制位置和字号。
 xs = 0.585;              % 色块左边界（归一化坐标）
 w  = 0.045;  h = 0.035;  % 色块宽高
-ys = [0.885, 0.775];     % 两行色块的下边界
+ys = [0.575, 0.465];     % 两行色块的下边界（放在 THD 文字框下方，避开柱顶）
 lab = {'harmonic', 'interharm. group'};
 c   = {col, [0.62 0.62 0.62]};
 
